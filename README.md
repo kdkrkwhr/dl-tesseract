@@ -2,7 +2,22 @@
 
 자동차 사진에서 번호판 후보를 찾아 문자를 읽는 2019년 OCR 실험입니다. [원본 샘플](./testData/success/0511.png) 한 장으로 검출부터 인식까지 따라갈 수 있습니다.
 
-![번호판 검출 및 문자 인식 예시](https://i.postimg.cc/sgJLT1qm/tesseract.png)
+| 기본 입력 사진 | 번호판 검출·인식 예시 |
+| --- | --- |
+| ![샘플 차량 사진](./testData/success/0511.png) | ![번호판 검출 및 문자 인식 예시](https://i.postimg.cc/sgJLT1qm/tesseract.png) |
+
+## 사진 한 장에서 문자열까지
+
+```mermaid
+flowchart TD
+    photo["차량 사진"] --> edges["흐림 처리 · 흑백 변환 · Canny 경계 검출"]
+    edges --> contours["닫힘 연산으로 경계를 잇고 윤곽선 추출"]
+    contours --> plate["기울기 · 비율 · 밝기로 번호판 후보 선택"]
+    plate --> crop["후보를 잘라 이진화"]
+    crop --> ocr["Tesseract 영어 모델"]
+    ocr --> console["콘솔 · 인식 문자열"]
+    ocr --> preview["이미지 창 · 후보 상자와 문자열"]
+```
 
 ## 샘플 실행
 
